@@ -1,9 +1,6 @@
 plugins {
     id 'io.micronaut.build.internal.parent'
 }
-repositories {
-    mavenCentral()
-}
 
 if (System.getenv("SONAR_TOKEN") != null) {
     // `doc-examples/*` holds the guide's code samples and `test-suite/*` the shared Pulsar test
