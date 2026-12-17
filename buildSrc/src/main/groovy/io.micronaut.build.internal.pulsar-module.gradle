@@ -17,7 +17,7 @@ dependencies {
             because 'Apache Pulsar brings OpenTelemetry API 1.62.0, which is vulnerable to GHSA-ccrj-gw8r-854m'
         }
         api(libs.async.http.client) {
-            because 'Apache Pulsar 4.2.4 brings AsyncHttpClient 2.15.0, which is vulnerable to GHSA-m452-q8c9-rg2f'
+            because 'Apache Pulsar brings AsyncHttpClient 2.x, which is affected by GHSA-2jwh-9rmr-j4xf, GHSA-p2jm-6hj6-9rjg, GHSA-v2j5-22fr-j62r, and GHSA-x8v2-478q-2hvg; 3.0.14 contains the fixes'
         }
         // org.apache.pulsar:bouncy-castle-bc brings the whole 1.84 line; all three artifacts move
         // together so the provider is not mixed with an older bcpkix/bcutil

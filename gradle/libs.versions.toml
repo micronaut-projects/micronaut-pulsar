@@ -1,5 +1,5 @@
 [versions]
-async-http-client = '2.16.1'
+async-http-client = '3.0.14'
 bouncycastle = '1.87'
 conscrypt-openjdk = '2.9.0'
 micronaut = "5.2.23"
