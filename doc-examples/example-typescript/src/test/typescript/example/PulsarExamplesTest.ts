@@ -1,3 +1,4 @@
+import { PulsarConsumerRegistry } from "java:io.micronaut.pulsar";
 import { TaskExecutors } from "java:io.micronaut.scheduling";
 import { ExecuteOn } from "java:io.micronaut.scheduling.annotation";
 import { MicronautTest } from "java:io.micronaut.test.extensions.junit5.annotation";
@@ -20,6 +21,8 @@ export class PulsarExamplesTest {
     @Inject private readonly readerExample!: ReaderExample;
 
     @Inject private readonly pulsarClient!: PulsarClient;
+
+    @Inject private readonly consumers!: PulsarConsumerRegistry;
 
     @Test
     async testProducer(): Promise<void> {
@@ -51,6 +54,7 @@ export class PulsarExamplesTest {
     testConsumer(): void {
         const reports = this.subscribe("persistent://public/default/reports-typescript-docs", "pulsar-tstest-consumer-reports");
         try {
+            this.awaitConsumer("shared-consumer-tstester");
             this.producer.sendBlocking("consumed");
 
             this.receive(reports, ["consumed"]);
@@ -85,6 +89,17 @@ export class PulsarExamplesTest {
             return await Promise.race([result, timeout]);
         } finally {
             clearTimeout(timer);
+        }
+    }
+
+    /** Waits for a consumer of the samples: it subscribes in the background and misses what was sent before. */
+    private awaitConsumer(name: string): void {
+        const end = Date.now() + 60_000;
+        while (!this.consumers.getConsumers().values().stream().anyMatch(consumer => consumer.getConsumerName() === name)) {
+            if (Date.now() > end) {
+                throw new Error(`Consumer ${name} did not subscribe`);
+            }
+            TimeUnit.MILLISECONDS.sleep(100);
         }
     }
 
