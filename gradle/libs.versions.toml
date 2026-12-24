@@ -34,8 +34,6 @@ managed-pulsar-client = { module = 'org.apache.pulsar:pulsar-client-original', v
 managed-jackson-databind = { module = 'com.fasterxml.jackson.core:jackson-databind', version.ref = 'managed-jackson-databind' }
 
 # Other libraries
-micronaut-runtime-scala = { module = 'io.micronaut.scala:micronaut-runtime-scala', version.ref = 'micronaut-scala' }
-scala3-library = { module = 'org.scala-lang:scala3-library_3', version.ref = 'scala' }
 async-http-client = { module = 'org.asynchttpclient:async-http-client', version.ref = 'async-http-client' }
 bouncycastle-pkix = { module = 'org.bouncycastle:bcpkix-jdk18on', version.ref = 'bouncycastle' }
 bouncycastle-provider = { module = 'org.bouncycastle:bcprov-jdk18on', version.ref = 'bouncycastle' }
