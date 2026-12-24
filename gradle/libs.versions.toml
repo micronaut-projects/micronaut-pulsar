@@ -11,6 +11,9 @@ micronaut-validation = "5.2.1"
 micronaut-reactor = "4.3.0"
 micronaut-serde = "3.2.6"
 micronaut-test-resources = "4.3.1"
+micronaut-scala = "1.0.0-M3"
+# The Micronaut compiler plugin is published once per full Scala version, so this has to be a version it supports
+scala = "3.9.0"
 managed-pulsar-client = '4.2.5'
 managed-jackson-databind = '2.23.1'
 
@@ -31,6 +34,8 @@ managed-pulsar-client = { module = 'org.apache.pulsar:pulsar-client-original', v
 managed-jackson-databind = { module = 'com.fasterxml.jackson.core:jackson-databind', version.ref = 'managed-jackson-databind' }
 
 # Other libraries
+micronaut-runtime-scala = { module = 'io.micronaut.scala:micronaut-runtime-scala', version.ref = 'micronaut-scala' }
+scala3-library = { module = 'org.scala-lang:scala3-library_3', version.ref = 'scala' }
 async-http-client = { module = 'org.asynchttpclient:async-http-client', version.ref = 'async-http-client' }
 bouncycastle-pkix = { module = 'org.bouncycastle:bcpkix-jdk18on', version.ref = 'bouncycastle' }
 bouncycastle-provider = { module = 'org.bouncycastle:bcprov-jdk18on', version.ref = 'bouncycastle' }
