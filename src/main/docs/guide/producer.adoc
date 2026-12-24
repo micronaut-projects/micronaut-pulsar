@@ -13,6 +13,9 @@ snippet::example.Producer[project-base="doc-examples/example", source="main", in
 In Python the producer client is an abstract class (`ABC`) whose `@PulsarProducer` methods are `@abstractmethod`s with `...` bodies.
 ****
 
+[.lang-typescript]
+NOTE: The client is an abstract class whose methods return `provided()`; Micronaut generates the implementation. A method that returns a `Promise` does not block.
+
 Producers can be used in other types of beans as well (Singleton or such).
 
 === Producer method
@@ -42,6 +45,8 @@ before sending the message an if execution throws exception, sending will be ski
 still used as a message body*.
 
 snippet::example.ConsumerProducer[project-base="doc-examples/example", source="main", indent="0"]
+[.lang-java.lang-kotlin.lang-groovy.lang-python]
+--
 <1> For Kotlin, open is required in non-interface (abstract) classes because of AOT
 <2> -
 <3> -
@@ -50,3 +55,15 @@ snippet::example.ConsumerProducer[project-base="doc-examples/example", source="m
 <6> A non-abstract async method. In Kotlin case we need open to allow Micronaut AOT interception.
 <7> A `CompletableFuture` return type will trigger immediate execution but reactor or RxJava need subscription and will rely
 on caller or upper layers to provide it.
+--
+
+[.lang-typescript]
+--
+<1> -
+<2> The producer method waits until its message is sent, so it runs on a thread that may block
+<3> -
+<4> -
+<5> Annotating method as a producer
+<6> A blocking method that is not abstract. If the message cannot be sent, the caller gets the error.
+<7> The caller gets this value; the message that is sent is the argument `message`
+--

@@ -5,6 +5,8 @@ beans annotated with a `@PulsarSubscription` will try to fetch subscription name
 
 snippet::example.ConsumerProducer[project-base="doc-examples/example", source="main", indent="0"]
 
+[.lang-java.lang-kotlin.lang-groovy.lang-python]
+--
 <1> The class holding consumers can be annotated with api:pulsar.annotation.PulsarSubscription. It's also allowed to set
 subscription from the `@PulsarConsumer`. By that, consumer can be located in other beans like `@Singleton`.
 <2> -
@@ -16,6 +18,23 @@ Async return type is mostly for developers control over execution flow from the 
 <5> -
 <6> -
 <7> -
+--
+
+[.lang-typescript]
+--
+<1> The class holding consumers can be annotated with api:pulsar.annotation.PulsarSubscription. It's also allowed to set
+subscription from the `@PulsarConsumer`. By that, consumer can be located in other beans like `@Singleton`.
+<2> The methods run on a thread that may block, because `report` waits until its message is sent
+<3> Methods that will process the message, in other words consumers, must be annotated with `@PulsarConsumer` and one
+of the _topic_ options must be specified.
+<4> The method is not `async`, so that a failure is noticed and the message is delivered again
+<5> -
+<6> -
+<7> -
+--
+
+[.lang-typescript]
+IMPORTANT: Do not make a consumer method `async`. The message is acknowledged when the method returns: if the method fails after an `await`, the message is not delivered again and the failure is not logged. If the consumer has to wait for something, call an API that blocks, in a method that is not `async` and is annotated with `@ExecuteOn(TaskExecutors.BLOCKING)`: it runs on a thread that may block, and if it throws an error, the message is delivered again. This does not work in a class annotated with `@OneObject`, which always runs on its event loop: keep blocking calls out of it.
 
 === Consumer method
 
