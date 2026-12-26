@@ -45,7 +45,7 @@ before sending the message an if execution throws exception, sending will be ski
 still used as a message body*.
 
 snippet::example.ConsumerProducer[project-base="doc-examples/example", source="main", indent="0"]
-[.lang-java.lang-kotlin.lang-groovy.lang-python]
+[.lang-java.lang-kotlin.lang-groovy.lang-scala.lang-python]
 --
 <1> For Kotlin, open is required in non-interface (abstract) classes because of AOT
 <2> -

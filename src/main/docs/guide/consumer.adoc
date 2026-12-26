@@ -5,7 +5,7 @@ beans annotated with a `@PulsarSubscription` will try to fetch subscription name
 
 snippet::example.ConsumerProducer[project-base="doc-examples/example", source="main", indent="0"]
 
-[.lang-java.lang-kotlin.lang-groovy.lang-python]
+[.lang-java.lang-kotlin.lang-groovy.lang-scala.lang-python]
 --
 <1> The class holding consumers can be annotated with api:pulsar.annotation.PulsarSubscription. It's also allowed to set
 subscription from the `@PulsarConsumer`. By that, consumer can be located in other beans like `@Singleton`.

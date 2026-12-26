@@ -8,7 +8,7 @@ https://pulsar.apache.org/docs/en/concepts-clients/#reader-interface[documentati
 To initialize a reader, declare an injected field (`@Inject`) annotated with `@PulsarReader` inside any bean or annotate a constructor argument with `@PulsarReader`.
 
 snippet::example.ReaderExample[project-base="doc-examples/example", source="main", indent="0"]
-[.lang-java.lang-kotlin.lang-groovy.lang-python]
+[.lang-java.lang-kotlin.lang-groovy.lang-scala.lang-python]
 --
 <1> Reader annotation with the topic and the reader name
 <2> Reader must be of type api:org.apache.pulsar.client.api.Reader
