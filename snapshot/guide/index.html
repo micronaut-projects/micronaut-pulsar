@@ -565,6 +565,28 @@ class ConsumerProducer { // <b class="conum">(2)</b>
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">package example
+
+import io.micronaut.pulsar.annotation.{PulsarConsumer, PulsarProducer, PulsarSubscription}
+import org.apache.pulsar.client.api.SubscriptionType
+
+import java.util.concurrent.CompletableFuture
+
+@PulsarSubscription(subscriptionName = "pulsar-scala-test-subscription", subscriptionType = SubscriptionType.Shared) // <b class="conum">(1)</b>
+class ConsumerProducer: // <b class="conum">(2)</b>
+
+  @PulsarConsumer(topic = "persistent://public/default/messages-scala-docs", consumerName = "shared-consumer-scala-tester") // <b class="conum">(3)</b>
+  def messagePrinter(message: String): Unit = // <b class="conum">(4)</b>
+    val changed = report(message).get()
+    // ...
+
+  @PulsarProducer(topic = "persistent://public/default/reports-scala-docs", producerName = "report-producer-scala") // <b class="conum">(5)</b>
+  def report(message: String): CompletableFuture[String] = // <b class="conum">(6)</b>
+    CompletableFuture.supplyAsync(() =&gt; s"Reporting message $message") // <b class="conum">(7)</b></code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -991,6 +1013,26 @@ class ReaderExample {
 }</code></pre>
 </div>
 </div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">package example
+
+import io.micronaut.pulsar.annotation.PulsarReader
+import jakarta.inject.Singleton
+import org.apache.pulsar.client.api.{Message, Reader}
+
+import java.util.concurrent.CompletableFuture
+
+@Singleton
+class ReaderExample(
+  @PulsarReader(value = "persistent://public/default/messages", readerName = "simple-scala-reader") // <b class="conum">(1)</b>
+  reader: Reader[String] // <b class="conum">(2)</b>
+):
+
+  def readNext(): CompletableFuture[Message[String]] = // <b class="conum">(3)</b>
+    reader.readNextAsync() // <b class="conum">(4)</b></code></pre>
+</div>
+</div>
 <div class="colist arabic">
 <table>
 <tr>
@@ -1123,6 +1165,25 @@ interface Producer {
     @PulsarProducer(topic = "persistent://public/default/messages-groovy-docs", producerName = "b-groovy-test-producer")
     void sendBlocking(String message); // <b class="conum">(4)</b>
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">package example
+
+import io.micronaut.pulsar.annotation.{PulsarProducer, PulsarProducerClient}
+import org.apache.pulsar.client.api.MessageId
+
+import java.util.concurrent.CompletableFuture
+
+@PulsarProducerClient // <b class="conum">(1)</b>
+trait Producer:
+
+  @PulsarProducer(topic = "persistent://public/default/messages-scala-docs", producerName = "scala-test-producer") // <b class="conum">(2)</b>
+  def send(message: String): CompletableFuture[MessageId] // <b class="conum">(3)</b>
+
+  @PulsarProducer(topic = "persistent://public/default/messages-scala-docs", producerName = "b-scala-test-producer")
+  def sendBlocking(message: String): Unit // <b class="conum">(4)</b></code></pre>
 </div>
 </div>
 <div class="colist arabic">
@@ -1305,6 +1366,28 @@ class ConsumerProducer { // <b class="conum">(2)</b>
         return CompletableFuture.supplyAsync(() -&gt; String.format("Reporting message %s", message)); // <b class="conum">(7)</b>
     }
 }</code></pre>
+</div>
+</div>
+<div class="listingblock multi-language-sample">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-scala hljs" data-lang="scala">package example
+
+import io.micronaut.pulsar.annotation.{PulsarConsumer, PulsarProducer, PulsarSubscription}
+import org.apache.pulsar.client.api.SubscriptionType
+
+import java.util.concurrent.CompletableFuture
+
+@PulsarSubscription(subscriptionName = "pulsar-scala-test-subscription", subscriptionType = SubscriptionType.Shared) // <b class="conum">(1)</b>
+class ConsumerProducer: // <b class="conum">(2)</b>
+
+  @PulsarConsumer(topic = "persistent://public/default/messages-scala-docs", consumerName = "shared-consumer-scala-tester") // <b class="conum">(3)</b>
+  def messagePrinter(message: String): Unit = // <b class="conum">(4)</b>
+    val changed = report(message).get()
+    // ...
+
+  @PulsarProducer(topic = "persistent://public/default/reports-scala-docs", producerName = "report-producer-scala") // <b class="conum">(5)</b>
+  def report(message: String): CompletableFuture[String] = // <b class="conum">(6)</b>
+    CompletableFuture.supplyAsync(() =&gt; s"Reporting message $message") // <b class="conum">(7)</b></code></pre>
 </div>
 </div>
 <div class="colist arabic">
