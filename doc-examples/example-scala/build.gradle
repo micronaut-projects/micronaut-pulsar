@@ -1,0 +1,14 @@
+plugins {
+    id("io.micronaut.build.internal.pulsar-example")
+    id("io.micronaut.build.internal.scala")
+}
+
+micronaut {
+    version libs.versions.micronaut.platform.get()
+}
+
+// The examples of the guide, in Scala. The Scala plugin adds the compiler plugin, the Scala library and
+// micronaut-runtime-scala, in the versions of the catalog.
+dependencies {
+    implementation(projects.micronautPulsar)
+}
